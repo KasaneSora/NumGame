@@ -1,0 +1,165 @@
+import SwiftUI
+
+struct ContentView: View {
+    // 游戏状态
+    @State private var 输入数字 = ""
+    @State private var 提示信息 = "猜一个1-100的数字"
+    @State private var 神秘数字 = Int.random(in: 1...100)
+    @State private var 猜测记录: [String] = []
+    
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("猜数字游戏")
+                .font(.title)
+                .bold()
+            
+            Text(提示信息)
+                .font(.headline)
+            
+            // 输入框和按钮
+            HStack {
+                TextField("输入数字", text: $输入数字)
+                    .textFieldStyle(RoundedBorderTextFieldStyle())
+                    .frame(width: 100)
+                
+                Button("猜！") {
+                    检查猜测()
+                }
+                .buttonStyle(.borderedProminent)
+            }
+            
+            // 显示猜测记录
+            List(猜测记录, id: \.self) { 记录 in
+                Text(记录)
+            }
+            
+            // 重新开始按钮
+            Button("重新开始") {
+                重新开始()
+            }
+        }
+        .padding()
+        .frame(width: 400, height: 500)
+    }
+    
+    func 检查猜测() {
+        guard let 玩家猜测 = Int(输入数字) else {
+            提示信息 = "请输入数字！"
+            return
+        }
+        
+        if 玩家猜测 == 神秘数字 {
+            提示信息 = "🎉 猜对了！数字就是 \(神秘数字)"
+            猜测记录.append("🎯 猜对了: \(神秘数字)")
+        } else if 玩家猜测 < 神秘数字 {
+            提示信息 = "📈 猜小了！再试试"
+            猜测记录.append("第\(猜测记录.count + 1)次: \(玩家猜测) - 小了")
+        } else {
+            提示信息 = "📉 猜大了！再试试"
+            猜测记录.append("第\(猜测记录.count + 1)次: \(玩家猜测) - 大了")
+        }
+        
+        输入数字 = ""
+    }
+    
+    func 重新开始() {
+        神秘数字 = Int.random(in: 1...100)
+        提示信息 = "新游戏！猜一个1-100的数字"
+        猜测记录 = []
+        输入数字 = ""
+    }
+}
+
+// 预览
+#Preview {
+    ContentView()
+}
+
+//i don't know what name
+//created by Kasane Sora
+
+这是代码，Swift的，可能稍有不对，但是这是我唯一能找到的版本，希望官方留意到这个文件吧。
+帮我恢复账户，我的账户是StartRecon，Email为rec*******@***look.com。
+求你了嘛～import SwiftUI
+
+struct ContentView: View {
+    // 游戏状态
+    @State private var 输入数字 = ""
+    @State private var 提示信息 = "猜一个1-100的数字"
+    @State private var 神秘数字 = Int.random(in: 1...100)
+    @State private var 猜测记录: [String] = []
+    
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("猜数字游戏")
+                .font(.title)
+                .bold()
+            
+            Text(提示信息)
+                .font(.headline)
+            
+            // 输入框和按钮
+            HStack {
+                TextField("输入数字", text: $输入数字)
+                    .textFieldStyle(RoundedBorderTextFieldStyle())
+                    .frame(width: 100)
+                
+                Button("猜！") {
+                    检查猜测()
+                }
+                .buttonStyle(.borderedProminent)
+            }
+            
+            // 显示猜测记录
+            List(猜测记录, id: \.self) { 记录 in
+                Text(记录)
+            }
+            
+            // 重新开始按钮
+            Button("重新开始") {
+                重新开始()
+            }
+        }
+        .padding()
+        .frame(width: 400, height: 500)
+    }
+    
+    func 检查猜测() {
+        guard let 玩家猜测 = Int(输入数字) else {
+            提示信息 = "请输入数字！"
+            return
+        }
+        
+        if 玩家猜测 == 神秘数字 {
+            提示信息 = "🎉 猜对了！数字就是 \(神秘数字)"
+            猜测记录.append("🎯 猜对了: \(神秘数字)")
+        } else if 玩家猜测 < 神秘数字 {
+            提示信息 = "📈 猜小了！再试试"
+            猜测记录.append("第\(猜测记录.count + 1)次: \(玩家猜测) - 小了")
+        } else {
+            提示信息 = "📉 猜大了！再试试"
+            猜测记录.append("第\(猜测记录.count + 1)次: \(玩家猜测) - 大了")
+        }
+        
+        输入数字 = ""
+    }
+    
+    func 重新开始() {
+        神秘数字 = Int.random(in: 1...100)
+        提示信息 = "新游戏！猜一个1-100的数字"
+        猜测记录 = []
+        输入数字 = ""
+    }
+}
+
+// 预览
+#Preview {
+    ContentView()
+}
+
+//i don't know what name
+//created by Kasane Sora
+
+这是代码，Swift的，可能稍有不对，但是这是我唯一能找到的版本，希望官方留意到这个文件吧。
+帮我恢复账户，我的账户是StartRecon，Email为rec*******@***look.com。
+求你了嘛～
